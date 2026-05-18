@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Final Exam — Modern Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Mesh Background -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header>
+        <div class="badge">🚀 Cheat Sheet Interaktif</div>
+        <h1>Final Exam <span>Summary</span></h1>
+        <p>Panduan visual untuk looping, array, dan manipulasi string.</p>
+    </header>
+
+    <main>
+        <!-- ───── TAB: LOOP ───── -->
+        <div id="tab-loop" class="tab-content active loop">
+            <div class="section-header glass-panel" style="padding: 20px 32px; margin-bottom: 32px;">
+                <div class="section-icon">🔄</div>
+                <div>
+                    <h2 class="section-title">Looping (Perulangan)</h2>
+                    <div class="section-sub">Mengeksekusi blok kode berulang kali</div>
+                </div>
+            </div>
+
+            <div class="summary-box glass-panel">
+                <h3>Konsep Dasar</h3>
+                <p>Looping digunakan untuk menjalankan suatu perintah berulang kali selama kondisi tertentu terpenuhi, 
+                   atau untuk mengulangi elemen di dalam sebuah <i>sequence</i> (seperti list atau string).</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="card">
+                    <div class="card-label">FOR LOOP</div>
+                    <h3>Predicted Loop</h3>
+                    <p>Digunakan jika kita <b>tahu pasti</b> berapa kali perulangan akan dilakukan.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span
+                            class="num">3</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(i)
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-label">WHILE LOOP</div>
+                    <h3>Unpredicted Loop</h3>
+                    <p>Digunakan jika kita <b>tidak tahu pasti</b> berapa kali perulangan, bergantung pada kondisi.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="kw">while</span> x &lt; <span class="num">3</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(x)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;x += <span class="num">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VARIABEL PENCACAH -->
+            <div class="summary-box glass-panel" style="margin-top: 32px; margin-bottom: 24px;">
+                <h3>Variabel Pencacah (Counter Variable)</h3>
+                <p>Variabel pencacah adalah variabel yang nilainya <b>bertambah (increment)</b> atau <b>berkurang (decrement)</b> secara teratur di setiap iterasi loop. Biasanya digunakan untuk <b>menghitung berapa kali</b> suatu aksi terjadi atau untuk mengontrol kapan loop harus berhenti.</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="card">
+                    <div class="card-label">INCREMENT</div>
+                    <h3>Bertambah (+)</h3>
+                    <p>Nilai pencacah naik setiap iterasi. Paling umum digunakan.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="var2">counter</span> = <span class="num">0</span><br>
+                        <span class="kw">while</span> <span class="var2">counter</span> &lt; <span class="num">5</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="var2">counter</span>)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="var2">counter</span> += <span class="num">1</span> <span class="cm"># +1</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-label">DECREMENT</div>
+                    <h3>Berkurang (-)</h3>
+                    <p>Nilai pencacah turun setiap iterasi, berguna untuk <i>countdown</i>.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="var2">counter</span> = <span class="num">5</span><br>
+                        <span class="kw">while</span> <span class="var2">counter</span> &gt; <span class="num">0</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="var2">counter</span>)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="var2">counter</span> -= <span class="num">1</span> <span class="cm"># -1</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-label">AKUMULATOR</div>
+                    <h3>Menjumlahkan (+=)</h3>
+                    <p>Pencacah digunakan untuk <b>mengakumulasi</b> (menjumlahkan) nilai dari setiap iterasi.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="var2">total</span> = <span class="num">0</span><br>
+                        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="var2">total</span> += i<br>
+                        <span class="fn">print</span>(<span class="var2">total</span>) <span class="cm"># 15</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEMO PENCACAH INTERAKTIF -->
+            <div class="demo-box glass-panel">
+                <h3>Demo Interaktif: While Variabel Pencacah</h3>
+                <div style="display:grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; margin-bottom: 20px;">
+                    <label style="font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap;">Nilai Awal</label>
+                    <input class="input-modern" type="number" id="ctr-start" value="0" style="width:100%">
+                    
+                    <label style="font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap;">Nilai Akhir</label>
+                    <input class="input-modern" type="number" id="ctr-end" value="5" style="width:100%">
+                    
+                    <label style="font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap;">Mode</label>
+                    <select class="input-modern" id="ctr-mode" style="width:100%">
+                        <option value="inc">+1 (Increment)</option>
+                        <option value="dec">-1 (Decrement)</option>
+                    </select>
+                </div>
+                <button class="run-btn" onclick="runCounter()" style="width:100%">▶ Jalankan</button>
+                <div class="code-block" style="margin-bottom: 20px;" id="ctr-code-preview">
+                    <span class="cm"># Klik tombol untuk melihat preview kode</span>
+                </div>
+                <div class="loop-output" id="ctr-output">
+                    <!-- counter bubbles -->
+                </div>
+            </div>
+
+            <div class="demo-box glass-panel">
+                <h3>Demo Interaktif: For Loop Range</h3>
+                <div class="demo-controls">
+                    <label>Start: <input class="input-modern" type="number" id="loop-start" value="0" style="width:70px"></label>
+                    <label>Stop: <input class="input-modern" type="number" id="loop-stop" value="10" style="width:70px"></label>
+                    <label>Step: <input class="input-modern" type="number" id="loop-step" value="2" style="width:70px"></label>
+                    <button class="run-btn" onclick="runLoop()">▶ Run Loop</button>
+                </div>
+                <div class="code-block" style="margin-bottom: 20px;">
+                    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span
+                        id="disp-start" class="num">0</span>, <span id="disp-stop" class="num">10</span>, <span
+                        id="disp-step" class="num">2</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(i)
+                </div>
+                <div class="loop-output" id="loop-output">
+                    <!-- loop bubbles -->
+                </div>
+            </div>
+
+            <!-- LOOP TERHADAP LIST & STRING -->
+            <div class="summary-box glass-panel" style="margin-bottom: 24px;">
+                <h3>Iterasi Langsung (Loop terhadap List & String)</h3>
+                <p>Selain <code>range()</code>, <code>for</code> loop bisa langsung mengiterasi elemen-elemen dalam sebuah <b>list</b> atau setiap <b>karakter</b> dalam string — tanpa perlu indeks.</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="card">
+                    <div class="card-label">LOOP → LIST</div>
+                    <h3>Iterasi List</h3>
+                    <p>Setiap elemen list diambil satu per satu secara otomatis oleh variabel loop.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="var2">buah</span> = [<span class="str">"apel"</span>, <span class="str">"mangga"</span>, <span class="str">"jeruk"</span>]<br>
+                        <span class="kw">for</span> item <span class="kw">in</span> <span class="var2">buah</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(item)
+                    </div>
+                    <div class="output-block">
+                        <span class="out-label">OUTPUT</span>
+                        apel<br>mangga<br>jeruk
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-label">LOOP → STRING</div>
+                    <h3>Iterasi String</h3>
+                    <p>String dianggap sebagai urutan karakter, sehingga setiap iterasi mengambil 1 karakter.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="var2">kata</span> = <span class="str">"Python"</span><br>
+                        <span class="kw">for</span> huruf <span class="kw">in</span> <span class="var2">kata</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(huruf)
+                    </div>
+                    <div class="output-block">
+                        <span class="out-label">OUTPUT</span>
+                        P<br>y<br>t<br>h<br>o<br>n
+                    </div>
+                </div>
+            </div>
+
+            <!-- BREAK, CONTINUE, ELSE -->
+            <div class="summary-box glass-panel" style="margin-bottom: 24px;">
+                <h3>Kontrol Loop: break, continue, else</h3>
+                <p>Python menyediakan kata kunci khusus untuk mengontrol alur eksekusi di dalam loop lebih detail.</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="card">
+                    <div class="card-label">BREAK</div>
+                    <h3>Hentikan Loop</h3>
+                    <p><code>break</code> menghentikan loop <b>sepenuhnya</b> saat kondisi tertentu terpenuhi, sekalipun iterasi belum selesai.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> i == <span class="num">5</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">break</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(i)
+                    </div>
+                    <div class="output-block">
+                        <span class="out-label">OUTPUT</span>
+                        0<br>1<br>2<br>3<br>4
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-label">CONTINUE</div>
+                    <h3>Lewati Iterasi</h3>
+                    <p><code>continue</code> melewati sisa kode di iterasi saat ini dan langsung lanjut ke iterasi berikutnya.</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">6</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> i == <span class="num">3</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">continue</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(i)
+                    </div>
+                    <div class="output-block">
+                        <span class="out-label">OUTPUT</span>
+                        0<br>1<br>2<br>4<br>5
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-label">ELSE</div>
+                    <h3>Setelah Loop Selesai</h3>
+                    <p>Blok <code>else</code> dijalankan <b>hanya jika</b> loop selesai secara normal (tidak dihentikan oleh <code>break</code>).</p>
+                    <div class="code-block">
+                        <span class="cb-label">PYTHON</span>
+                        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(i)<br>
+                        <span class="kw">else</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Selesai!"</span>)
+                    </div>
+                    <div class="output-block">
+                        <span class="out-label">OUTPUT</span>
+                        0<br>1<br>2<br>Selesai!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── TAB: ARRAY ───── -->
+        <div id="tab-array" class="tab-content array">
+            <div class="section-header glass-panel" style="padding: 20px 32px; margin-bottom: 32px;">
+                <div class="section-icon">📦</div>
+                <div>
+                    <h2 class="section-title">Array / List</h2>
+                    <div class="section-sub">Struktur data untuk menyimpan banyak nilai</div>
+                </div>
+            </div>
+
+            <div class="summary-box glass-panel">
+                <h3>Apa itu Array (List)?</h3>
+                <p>Di Python, array umumnya diimplementasikan menggunakan <b>List</b>. 
+                   Ini adalah kotak besar berurut yang bisa menyimpan berbagai macam data, dan setiap data punya nomor alamat (indeks) yang dimulai dari 0.</p>
+            </div>
+
+            <div class="array-vis glass-panel">
+                <h3>1D Array (List Standar)</h3>
+                <div class="arr-1d-container" style="overflow-x: auto; padding-bottom: 8px; margin-top: 16px; margin-bottom: 8px;">
+                    <div class="arr-1d" id="arr1d-cells" style="overflow: visible; margin-bottom: 8px; padding-bottom: 0;"></div>
+                    <div class="arr-index-row" id="arr1d-indices" style="margin-bottom: 0;"></div>
+                </div>
+                <div class="arr-tooltip" id="arr1d-tooltip">Hover kotak di atas untuk melihat indeksnya.</div>
+            </div>
+
+            <div class="array-vis glass-panel">
+                <h3>2D Array (Matrix)</h3>
+                <div style="display:flex; gap:16px; margin-top:16px; margin-bottom:12px;">
+                    <div id="arr2d-rlabel" style="display:flex; flex-direction:column; gap:8px; padding-top:20px; font-family:var(--mono); font-size:12px; color:var(--muted)"></div>
+                    <div>
+                        <div id="arr2d-colindex" style="display:flex; gap:8px; margin-bottom:8px;"></div>
+                        <div class="arr-2d" id="arr2d-cells"></div>
+                    </div>
+                </div>
+                <div class="arr-tooltip" id="arr2d-tooltip">Klik kotak untuk melihat format baris & kolom.</div>
+            </div>
+
+            <div class="array-vis glass-panel">
+                <h3>3D Array (Tensor / Layer)</h3>
+                <p style="color:var(--muted); font-size:13px; margin-bottom: 20px;">Array di dalam array di dalam array. Bayangkan seperti matriks 2D yang ditumpuk menjadi beberapa layer.</p>
+                <div id="arr3d-wrap"></div>
+                
+                <div class="code-block" style="margin-top: 24px;">
+                    <span class="cb-label">PYTHON</span>
+                    <span class="cm"># List of Lists of Lists</span><br>
+                    tensor = [<br>
+                    &nbsp;&nbsp;[ [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>] ], <span class="cm"># layer[0]</span><br>
+                    &nbsp;&nbsp;[ [<span class="num">7</span>, <span class="num">8</span>, <span class="num">9</span>], [<span class="num">10</span>, <span class="num">11</span>, <span class="num">12</span>] ] <span class="cm"># layer[1]</span><br>
+                    ]<br>
+                    <span class="fn">print</span>(tensor[<span class="num">1</span>][<span class="num">0</span>][<span class="num">2</span>]) <span class="cm"># Output: 9</span>
+                </div>
+            </div>
+
+            <!-- ARRAY OPERATIONS DEMO -->
+            <div class="demo-box glass-panel">
+                <h3>Demo Interaktif: Operasi List</h3>
+                <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">Mulai dengan list awal, lalu klik operasi untuk melihat hasilnya secara langsung.</p>
+
+                <div style="display:grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; margin-bottom: 20px;">
+                    <label style="font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap;">List Awal</label>
+                    <input class="input-modern" type="text" id="arr-input" value="10, 20, 30, 40, 50" style="width:100%" placeholder="Masukkan angka, pisah dengan koma">
+
+                    <label style="font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap;">Nilai</label>
+                    <input class="input-modern" type="number" id="arr-val" value="99" style="width:100%">
+                </div>
+
+                <div class="str-btns" style="margin-bottom: 20px;">
+                    <button class="str-btn array active" onclick="arrOp(this,'append')">.append(val)</button>
+                    <button class="str-btn array" onclick="arrOp(this,'insert')">.insert(0, val)</button>
+                    <button class="str-btn array" onclick="arrOp(this,'remove')">.remove(val)</button>
+                    <button class="str-btn array" onclick="arrOp(this,'pop')">.pop()</button>
+                    <button class="str-btn array" onclick="arrOp(this,'sort')">.sort()</button>
+                    <button class="str-btn array" onclick="arrOp(this,'reverse')">.reverse()</button>
+                    <button class="str-btn array" onclick="arrOp(this,'len')">len()</button>
+                    <button class="str-btn array" onclick="arrOp(this,'index')">.index(val)</button>
+                    <button class="str-btn array" onclick="arrOp(this,'count')">.count(val)</button>
+                </div>
+
+                <div class="code-block" id="arr-op-code" style="margin-bottom: 16px;">
+                    <span class="cm"># Pilih operasi di atas</span>
+                </div>
+                <div class="str-result" id="arr-op-result" style="background: var(--accent-array-dim); border-radius:12px; padding:16px;">
+                    <span class="label">// hasil output</span>
+                    <span id="arr-op-output" style="font-weight:700; font-family:var(--mono); color:var(--accent-array);">Pilih operasi di atas</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── TAB: STRING ───── -->
+        <div id="tab-string" class="tab-content string">
+            <div class="section-header glass-panel" style="padding: 20px 32px; margin-bottom: 32px;">
+                <div class="section-icon">🔤</div>
+                <div>
+                    <h2 class="section-title">String</h2>
+                    <div class="section-sub">Manipulasi teks dan karakter</div>
+                </div>
+            </div>
+
+            <div class="summary-box glass-panel">
+                <h3>String di Python</h3>
+                <p>String adalah kumpulan karakter yang diapit oleh tanda kutip (tunggal atau ganda). Di Python, string bersifat <i>immutable</i> (tidak bisa diubah isinya secara langsung), namun kita bisa membuat string baru menggunakan banyak metode bawaan yang canggih.</p>
+            </div>
+
+            <!-- ESCAPE CHARACTER DEMO (NEW) -->
+            <div class="esc-demo glass-panel">
+                <h3>Demo Interaktif: Escape Character</h3>
+                <p style="color:var(--muted); font-size:14px; margin-bottom:16px;">Escape character diawali dengan <i>backslash</i> (<code>\</code>) untuk memasukkan karakter yang sulit diketik langsung (seperti enter, tab, atau kutip).</p>
+                
+                <input class="str-input" type="text" id="esc-input" value="Baris 1\nBaris 2\n\tIndentasi\nKutip: \&quot;Halo\&quot;" placeholder="Ketik string dengan \n, \t, \\ ...">
+                
+                <div class="esc-preview-box">
+                    <div>
+                        <span style="font-family:var(--sans); font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase;">Raw String (Kode):</span>
+                        <div class="esc-raw" id="esc-raw-output"></div>
+                    </div>
+                    <div>
+                        <span style="font-family:var(--sans); font-size:12px; font-weight:600; color:var(--accent-string); text-transform:uppercase;">Hasil Render Layar:</span>
+                        <div class="esc-rendered" id="esc-render-output"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRING METHODS DEMO -->
+            <div class="str-demo glass-panel">
+                <h3>Demo Interaktif: Operasi String</h3>
+                <input class="str-input" type="text" id="str-input" value="Universitas Bunda Mulia" placeholder="Ketik teks...">
+                <div class="str-btns">
+                    <button class="str-btn active" onclick="strOp(this,'upper')">.upper()</button>
+                    <button class="str-btn" onclick="strOp(this,'lower')">.lower()</button>
+                    <button class="str-btn" onclick="strOp(this,'len')">len()</button>
+                    <button class="str-btn" onclick="strOp(this,'split')">.split()</button>
+                    <button class="str-btn" onclick="strOp(this,'count_a')">.count('a')</button>
+                    <button class="str-btn" onclick="strOp(this,'find_a')">.find('a')</button>
+                    <button class="str-btn" onclick="strOp(this,'title')">.title()</button>
+                </div>
+                <div class="str-result" id="str-result">
+                    <span class="label">// hasil output</span>
+                    <span id="str-output" style="font-weight: 700;">Pilih operasi di atas</span>
+                </div>
+            </div>
+            
+            <div class="bento-grid">
+                <div class="card">
+                    <div class="card-label">FORMATTING</div>
+                    <h3>f-string</h3>
+                    <p>Menyisipkan variabel langsung ke dalam string: <code>f"Halo {nama}"</code>.</p>
+                </div>
+                <div class="card">
+                    <div class="card-label">CONCATENATION</div>
+                    <h3>Penggabungan</h3>
+                    <p>Menggabungkan dua string menggunakan operator <code>+</code>.</p>
+                </div>
+            </div>
+
+            <!-- SLICE VISUALIZER -->
+            <div class="slice-vis glass-panel">
+                <h3>Demo Interaktif: String Slicing</h3>
+                <div class="slice-container" style="overflow-x: auto; padding-bottom: 8px; margin-top: 16px; margin-bottom: 20px;">
+                    <div class="slice-chars" id="slice-chars" style="display:flex; margin-bottom:8px;"></div>
+                    <div class="slice-indices" id="slice-indices" style="display:flex; font-family:var(--mono); font-size:12px; color:var(--muted)"></div>
+                </div>
+                
+                <div class="demo-controls">
+                    <label>Start: <input class="input-modern" type="number" id="slice-start" value="0" oninput="updateSlice()" style="width:60px"></label>
+                    <label>Stop: <input class="input-modern" type="number" id="slice-stop" value="6" oninput="updateSlice()" style="width:60px"></label>
+                    <label>Step: <input class="input-modern" type="number" id="slice-step" value="1" oninput="updateSlice()" style="width:60px"></label>
+                </div>
+                <div class="str-result" id="slice-output" style="margin-top: 10px;"></div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Floating Navigation -->
+    <nav>
+        <button class="tab-btn active" data-tab="loop" onclick="switchTab('loop')">
+            <div class="dot"></div> Loop
+        </button>
+        <button class="tab-btn" data-tab="array" onclick="switchTab('array')">
+            <div class="dot"></div> Array
+        </button>
+        <button class="tab-btn" data-tab="string" onclick="switchTab('string')">
+            <div class="dot"></div> String
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
