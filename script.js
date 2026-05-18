@@ -1,10 +1,10 @@
-
         // ─── TAB SWITCHING ───
         function switchTab(tab) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
             document.getElementById(`tab-${tab}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ─── FOR LOOP DEMO ───
